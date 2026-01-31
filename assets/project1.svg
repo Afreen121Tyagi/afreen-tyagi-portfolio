@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180">
+  <rect width="100%" height="100%" fill="#0f1724" rx="12"/>
+  <rect x="14" y="14" width="120" height="100" rx="8" fill="#1f2937"/>
+  <rect x="150" y="18" width="136" height="20" rx="6" fill="#1e293b"/>
+  <rect x="150" y="48" width="136" height="12" rx="6" fill="#0ea5a4"/>
+  <text x="150" y="80" fill="#9fb3d9" font-family="Poppins, Arial" font-size="12">Project thumbnail</text>
+</svg>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Afreen Tyagi — Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="stylesheet.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+    <meta name="description" content="Afreen Tyagi — AI/ML Engineer. Portfolio, projects and CV.">
+</head>
+
+<body>
+    <header class="site-header">
+        <a href="#home" class="logo">Afreen Tyagi</a>
+        <button id="nav-toggle" class="nav-toggle" aria-label="Open navigation">
+            <i class='bx bx-menu'></i>
+        </button>
+        <nav class="nav" id="nav">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#resume" class="nav-link">Resume</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme"><i class='bx bx-moon'></i></button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-inner">
+                <div class="hero-text">
+                    <h1>AFREEN TYAGI</h1>
+                    <p class="lead">AI Engineer | Multi-Agent Systems | Python Expert</p>
+                    <p>I build intelligent systems that solve real problems. From AI-powered embedded code generation (40% faster integration) to autonomous test agents for medical devices, I create production-ready AI at the edge of innovation.</p>
+                    <p style="font-size:14px;color:#5b6b7a;margin-bottom:14px">M.Tech ECE (9.7/10) | L&T Technology Services (2+ yrs) | Springer Research | LTTS Hackathon Winner</p>
+                      <p class="hero-actions">
+                                    <a class="btn" href="#projects">View Projects</a>
+                                    <a class="btn ghost" href="CV_Afreen_Tyagi_.pdf" target="_blank" rel="noopener">Download Resume</a>
+                                </p>
+                </div>
+                <div class="hero-photo">
+                                        <img src="Afreen_imag.jpg" alt="Afreen Tyagi photo">
+                                        <div class="socials">
+                                            <a href="https://github.com/Afreen121Tyagi" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><i class='bx bxl-github'></i></a>
+                                            <a href="https://www.linkedin.com/in/afreen-tyagi-729799209/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class='bx bxl-linkedin'></i></a>
+                                        </div>
+                                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+                <div class="container">
+                <h2>From ECE to AI Engineering</h2>
+                <p>During my M.Tech in Electronics &amp; Communication at Jamia Millia Islamia, I discovered AI/ML and never looked back. What began with traditional ML models evolved into building production systems at L&amp;T Technology Services—from multi-modal embedded code generators to autonomous test agents for medical devices.</p>
+                
+                <h3 style="margin-top:24px;font-size:18px">What I Create</h3>
+                <p><strong>🎯 Multi-Agent AI Systems</strong></p>
+                <ul style="color:#5b6b7a;line-height:1.8">
+                  <li>Autonomous hiring agents (14 days → 2 hours)</li>
+                  <li>Jira-triggered test execution agents (J&amp;J Digital Surgical Platform)</li>
+                  <li>Parallel essay evaluation systems (LangGraph)</li>
+                </ul>
+                
+                <p style="margin-top:14px"><strong>⚙️ Production AI Engineering</strong></p>
+                <ul style="color:#5b6b7a;line-height:1.8">
+                  <li>EmbedFusiAN: PDF schematics → embedded C code (90.3% accuracy)</li>
+                  <li>BERT fine-tuned for embedded systems Q&amp;A</li>
+                  <li>DeepSeek-V2 integration with dynamic prompt engineering</li>
+                </ul>
+                
+                <p style="margin-top:14px"><strong>🏥 Regulated Industry Experience</strong></p>
+                <ul style="color:#5b6b7a;line-height:1.8">
+                  <li>GE Healthcare: COM API test frameworks</li>
+                  <li>Johnson &amp; Johnson: Medical device automation</li>
+                  <li>Healthcare compliance + CI/CD mastery</li>
+                </ul>
+                
+                <h3 style="margin-top:24px;font-size:18px">Key Achievements</h3>
+                <ul style="color:#5b6b7a;line-height:1.8">
+                  <li>🏆 LTTS Hackathon Winner – BenchOps (35% better matches)</li>
+                  <li>📚 Springer Book Chapter – AI Telehealth for Rural Access</li>
+                  <li>🔬 28% efficient perovskite solar cells (Nature Energy target)</li>
+                </ul>
+                
+                <a class="btn" href="CV_Afreen_Tyagi_.pdf" target="_blank" rel="noopener" style="margin-top:18px">View Full CV</a>
+            </div>
+        </section>
+
+        <section id="projects" class="projects">
+            <div class="container">
+                <h2>Selected Projects</h2>
+                <div class="cards">
+                    <article class="card">
+                        <img src="assets/project1.svg" alt="EmbedFusiAN">
+                        <h3>EmbedFusiAN</h3>
+                        <p><strong>Multi-Modal Embedded Code Generator</strong><br>AI model that converts PDF schematics and datasheets into embedded C code with 90.3% accuracy. Achieved 40% faster integration cycles for hardware engineers at LTTS.</p>
+                        <p style="font-size:13px;color:#5b6b7a"><strong>Stack:</strong> Python, LangChain, BERT, PyTorch</p>
+                    </article>
+                    <article class="card">
+                        <img src="assets/project2.svg" alt="Test Agents">
+                        <h3>Autonomous Test Execution Agent</h3>
+                        <p><strong>Jira-Triggered Medical Device Testing</strong><br>Multi-agent system for J&amp;J Digital Surgical Platform that autonomously executes test suites, logs results, and escalates failures. Reduced QA overhead by 60% for regulated medical devices.</p>
+                        <p style="font-size:13px;color:#5b6b7a"><strong>Stack:</strong> LangGraph, Python, REST APIs, CI/CD</p>
+                    </article>
+                    <article class="card">
+                        <img src="assets/project3.svg" alt="Hiring Agent">
+                        <h3>Autonomous Hiring Agent</h3>
+                        <p><strong>End-to-End Candidate Screening</strong><br>Multi-agent system reducing recruitment cycle from 14 days to 2 hours. Evaluates résumés, conducts screening calls, and ranks candidates using fine-tuned NLP models.</p>
+                        <p style="font-size:13px;color:#5b6b7a"><strong>Stack:</strong> LangChain, Groq API, Parallel Processing</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="resume" class="resume">
+            <div class="container">
+                <h2>Resume</h2>
+                <p>Download a printable PDF version of my CV:</p>
+                <a class="btn" href="CV_Afreen_Tyagi_.pdf" download>Download Resume (PDF)</a>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Contact</h2>
+                <p>If you'd like to work together, send a message using the form or email me directly at <a href="mailto:afreen.tyagi@example.com">afreen.tyagi@example.com</a>.</p>
+                <form id="contact-form" class="contact-form">
+                    <label>
+                        <span>Name</span>
+                        <input name="name" type="text" required>
+                    </label>
+                    <label>
+                        <span>Email</span>
+                        <input name="email" type="email" required>
+                    </label>
+                    <label>
+                        <span>Message</span>
+                        <textarea name="message" rows="5" required></textarea>
+                    </label>
+                    <p class="form-actions">
+                        <button type="submit" class="btn">Send Message</button>
+                    </p>
+                    <div id="form-result" class="form-result" aria-live="polite"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">© <span id="year"></span> Afreen Tyagi — Built with HTML, CSS & JavaScript</div>
+    </footer>
+
+    <script src="main.js" defer></script>
+</body>
+
+</html>
