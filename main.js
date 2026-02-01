@@ -1,34 +1,15 @@
-// Typed.js for small headline (if desired)
+// Portfolio Initialization
 document.addEventListener('DOMContentLoaded', function () {
     console.log('Portfolio loaded successfully');
     
-    try {
-        // Only initialize Typed.js if a dedicated `.typed` element exists.
-        if (document.querySelector('.typed')) {
-            new Typed('.typed', {
-                strings: ['AI/ML Engineer', 'LLMs & NLP', 'Research & Production ML'],
-                typeSpeed: 60,
-                backSpeed: 35,
-                backDelay: 1400,
-                loop: true,
-                attr: null,
-                bindInputFocusEvents: false,
-            });
-        }
-    } catch(e) {
-        console.log('Typed.js error:', e);
-    }
-
-    // ===== STREAMING EFFECT FOR HEADLINE =====
+    // ===== TYPED.JS FOR HEADLINE =====
     const headlineEl = document.getElementById('headline-toggle');
     if (headlineEl) {
-        // Store original text and clear element
         const originalText = headlineEl.textContent;
         headlineEl.textContent = '';
         
         console.log('Initializing headline typing effect...');
         
-        // Create typing effect with better settings
         new Typed('#headline-toggle', {
             strings: [originalText],
             typeSpeed: 60,
@@ -36,11 +17,10 @@ document.addEventListener('DOMContentLoaded', function () {
             startDelay: 800,
             loop: true,
             showCursor: false,
-            cursorChar: '|',
+            // cursorChar: '|',
             autoInsertCss: true,
             contentType: 'html',
             onComplete: function(self) {
-                // Pause before restarting
                 setTimeout(() => {
                     self.reset();
                 }, 20000);
@@ -51,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Set year in footer
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Mobile navigation toggle
+    // ===== MOBILE NAVIGATION TOGGLE =====
     const navToggle = document.getElementById('nav-toggle');
     const nav = document.getElementById('nav');
     
@@ -81,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Smooth scrolling for navigation links
+    // ===== SMOOTH SCROLLING =====
     document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
         anchor.addEventListener('click', function(e) {
             const targetId = this.getAttribute('href');
@@ -106,13 +86,13 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Theme toggle functionality
+    // ===== THEME TOGGLE FUNCTIONALITY =====
     const themeBtn = document.getElementById('theme-toggle');
     const themeIcon = themeBtn ? themeBtn.querySelector('.theme-icon') : null;
     
     // Check for saved theme or prefer-color-scheme
     function getPreferredTheme() {
-        const savedTheme = localStorage.getItem('site-theme');
+        const savedTheme = localStorage.getItem('portfolio-theme');
         if (savedTheme) return savedTheme;
         
         // Check system preference
@@ -131,7 +111,6 @@ document.addEventListener('DOMContentLoaded', function () {
             if (themeIcon) {
                 themeIcon.className = 'bx bx-sun theme-icon';
             }
-            // Update theme button title
             if (themeBtn) {
                 themeBtn.setAttribute('aria-label', 'Switch to dark theme');
                 themeBtn.title = 'Switch to dark theme';
@@ -141,14 +120,13 @@ document.addEventListener('DOMContentLoaded', function () {
             if (themeIcon) {
                 themeIcon.className = 'bx bx-moon theme-icon';
             }
-            // Update theme button title
             if (themeBtn) {
                 themeBtn.setAttribute('aria-label', 'Switch to light theme');
                 themeBtn.title = 'Switch to light theme';
             }
         }
         
-        localStorage.setItem('site-theme', theme);
+        localStorage.setItem('portfolio-theme', theme);
     }
     
     // Initialize theme
@@ -176,91 +154,196 @@ document.addEventListener('DOMContentLoaded', function () {
         const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: light)');
         colorSchemeQuery.addEventListener('change', function(e) {
             // Only update if user hasn't set a preference
-            if (!localStorage.getItem('site-theme')) {
+            if (!localStorage.getItem('portfolio-theme')) {
                 applyTheme(e.matches ? 'light' : 'dark');
             }
         });
     }
 
-    // Contact form handling
+    // ===== EMAILJS SETUP FOR CONTACT FORM =====
+    // Initialize EmailJS with your Public Key
+    (function() {
+        // Load EmailJS SDK
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js';
+        script.onload = function() {
+            // Initialize EmailJS with your Public Key
+            // Replace 'YOUR_PUBLIC_KEY' with your actual EmailJS public key
+            emailjs.init('YOUR_PUBLIC_KEY');
+            console.log('EmailJS initialized successfully');
+        };
+        document.head.appendChild(script);
+    })();
+
+    // ===== CONTACT FORM HANDLING WITH EMAILJS =====
     const form = document.getElementById('contact-form');
     const result = document.getElementById('form-result');
     
     if (form && result) {
-        form.addEventListener('submit', function(e) {
+        // Clear previous result messages
+        result.className = 'form-result';
+        result.innerHTML = '';
+        
+        form.addEventListener('submit', async function(e) {
             e.preventDefault();
             
+            // Get form data
             const formData = new FormData(form);
-            const name = formData.get('name');
-            const email = formData.get('email');
-            const message = formData.get('message');
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                message: formData.get('message')
+            };
+            
+            // Validate form
+            if (!data.name || !data.email || !data.message) {
+                showResult('Please fill in all required fields.', 'error');
+                return;
+            }
+            
+            if (data.name.length < 2) {
+                showResult('Name should be at least 2 characters.', 'error');
+                return;
+            }
+            
+            if (data.message.length < 10) {
+                showResult('Message should be at least 10 characters.', 'error');
+                return;
+            }
+            
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                showResult('Please enter a valid email address.', 'error');
+                return;
+            }
             
             // Show loading state
             const submitBtn = form.querySelector('button[type="submit"]');
             const originalText = submitBtn.textContent;
-            submitBtn.textContent = 'Sending...';
+            const originalHTML = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Sending...';
             submitBtn.disabled = true;
             
-            // Try to POST to backend endpoint first
-            fetch('/api/contact', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ 
-                    name: name, 
-                    email: email, 
-                    message: message 
-                })
-            })
-            .then(function(res) {
-                if (!res.ok) throw new Error('Network response was not ok');
-                return res.json();
-            })
-            .then(function(json) {
-                result.textContent = json.message || 'Message sent — thank you!';
-                result.style.color = '#10b981';
-                form.reset();
-            })
-            .catch(function(err) {
-                console.log('Contact form error:', err);
+            // Send email using EmailJS
+            try {
+                // Wait for EmailJS to be ready
+                if (typeof emailjs === 'undefined') {
+                    throw new Error('Email service is not ready yet. Please try again in a moment.');
+                }
                 
-                // Fallback to mailto
-                const subject = encodeURIComponent('Portfolio inquiry from ' + name);
-                const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
-                const mailto = 'mailto:tyagiafreen786@gmail.com?subject=' + subject + '&body=' + body;
+                // Send the email
+                const response = await emailjs.send(
+                    'service_7h5ej3q', // Replace with your EmailJS Service ID
+                    'template_q1a8h0b', // Replace with your EmailJS Template ID
+                    {
+                        from_name: data.name,
+                        from_email: data.email,
+                        message: data.message,
+                        to_email: 'tyagiafreen786@gmail.com', // Your email
+                        reply_to: data.email,
+                        subject: `Portfolio Contact from ${data.name}`
+                    }
+                );
                 
-                // Try to open mail client
-                window.location.href = mailto;
-                result.textContent = 'Opening your mail client...';
-                result.style.color = 'var(--accent)';
+                if (response.status === 200) {
+                    showResult('Message sent successfully! I\'ll get back to you soon.', 'success');
+                    form.reset();
+                } else {
+                    throw new Error('Failed to send message');
+                }
+            } catch (error) {
+                console.error('EmailJS Error:', error);
                 
-                // Fallback message
-                setTimeout(function() { 
-                    result.textContent = 'If your mail client didn\'t open, please email me directly at: tyagiafreen786@gmail.com'; 
-                }, 2500);
-            })
-            .finally(function() {
+                // Try alternative method using Formspree as fallback
+                try {
+                    const formspreeResponse = await fetch('https://formspree.io/f/mqazrqvn', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            name: data.name,
+                            email: data.email,
+                            message: data.message,
+                            _subject: `Portfolio Contact from ${data.name}`
+                        })
+                    });
+                    
+                    if (formspreeResponse.ok) {
+                        showResult('Message sent successfully! I\'ll get back to you soon.', 'success');
+                        form.reset();
+                    } else {
+                        throw new Error('Formspree also failed');
+                    }
+                } catch (formspreeError) {
+                    console.error('Formspree Error:', formspreeError);
+                    
+                    // Final fallback: Try direct POST to a simple endpoint
+                    try {
+                        const directResponse = await fetch('https://formsubmit.co/ajax/tyagiafreen786@gmail.com', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                name: data.name,
+                                email: data.email,
+                                message: data.message,
+                                _subject: `Portfolio Contact from ${data.name}`,
+                                _template: 'table'
+                            })
+                        });
+                        
+                        if (directResponse.ok) {
+                            showResult('Message sent successfully! I\'ll get back to you soon.', 'success');
+                            form.reset();
+                        } else {
+                            throw new Error('All methods failed');
+                        }
+                    } catch (finalError) {
+                        console.error('Final fallback error:', finalError);
+                        showResult('Sorry, there was an error sending your message. Please try again later or email me directly at tyagiafreen786@gmail.com', 'error');
+                    }
+                }
+            } finally {
                 // Reset button
+                submitBtn.innerHTML = originalHTML;
                 submitBtn.textContent = originalText;
                 submitBtn.disabled = false;
-                
-                // Clear result after 5 seconds
-                setTimeout(() => {
-                    result.textContent = '';
-                }, 5000);
-            });
+            }
         });
+        
+        // Helper function to show result messages
+        function showResult(message, type = 'info') {
+            result.className = `form-result ${type}`;
+            result.innerHTML = message;
+            result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            // Clear success messages after 8 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    result.className = 'form-result';
+                    result.innerHTML = '';
+                }, 8000);
+            }
+        }
     }
 
-    // Update active nav link on scroll
+    // ===== ACTIVE NAV LINK ON SCROLL =====
     function updateActiveNavLink() {
         const sections = document.querySelectorAll('section');
         const navLinks = document.querySelectorAll('.nav-link');
         
         let current = '';
+        const scrollPosition = window.scrollY + 100;
+        
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
             const sectionHeight = section.clientHeight;
-            if (scrollY >= (sectionTop - 100)) {
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
                 current = section.getAttribute('id');
             }
         });
