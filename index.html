@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,78 +13,96 @@
 
 <body>
     <header class="site-header">
-        <a href="#home" class="logo">Afreen Tyagi</a>
-        <button id="nav-toggle" class="nav-toggle" aria-label="Open navigation">
-            <i class='bx bx-menu'></i>
-        </button>
-        <nav class="nav" id="nav">
-            <a href="#home" class="nav-link">Home</a>
-            <a href="#about" class="nav-link">About</a>
-            <a href="#projects" class="nav-link">Projects</a>
-            <a href="#resume" class="nav-link">Resume</a>
-            <a href="#contact" class="nav-link">Contact</a>
-            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme"><i class='bx bx-moon'></i></button>
-        </nav>
+        <div class="container header-container">
+            <a href="#home" class="logo">Afreen Tyagi</a>
+            <button id="nav-toggle" class="nav-toggle" aria-label="Open navigation">
+                <i class='bx bx-menu'></i>
+            </button>
+            <nav class="nav" id="nav">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#resume" class="nav-link">Resume</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                    <i class='bx bx-moon theme-icon'></i>
+                </button>
+            </nav>
+        </div>
     </header>
 
     <main>
         <section id="home" class="hero">
-            <div class="hero-inner">
-                <div class="hero-text">
-                    <h1>AFREEN TYAGI</h1>
-                    <p class="lead">AI Engineer | Multi-Agent Systems | Python Expert</p>
-                    <p>I build intelligent systems that solve real problems. From AI-powered embedded code generation (40% faster integration) to autonomous test agents for medical devices, I create production-ready AI at the edge of innovation.</p>
-                    <p style="font-size:14px;color:#5b6b7a;margin-bottom:14px">M.Tech ECE (9.7/10) | L&T Technology Services (2+ yrs) | Springer Research | LTTS Hackathon Winner</p>
-                      <p class="hero-actions">
-                                    <a class="btn" href="#projects">View Projects</a>
-                                    <a class="btn ghost" href="CV_Afreen_Tyagi_.pdf" target="_blank" rel="noopener">Download Resume</a>
-                                </p>
+            <div class="container">
+                <div class="hero-inner">
+                    <div class="hero-text">
+                        <h1>Software Engineer || AI & ML</h1>
+                        <p class="lead" id="headline-toggle">Building Intelligent Systems with AI, LLMs & Multi-Agent Architectures</p>
+                        <p class="intro">Software Engineer & AI Researcher specializing in Multi-Agent Systems, Large Language Models, and End-to-End AI Solutions, with strong expertise in Python and industrial applications.</p>
+                        <p class="intro">I design and build intelligent, scalable AI systems from LLM-powered automation and multi-agent pipelines to embedded AI solutions that bridge research and production. Currently at L&T Technology Services, delivering AI-driven solutions across healthcare, embedded systems, and automation testing.</p>
+                        <div class="focus-tags">
+                            <span class="tag">Multi-Agent Systems</span>
+                            <span class="tag">LLMs &amp; GenAI</span>
+                            <span class="tag">Machine Learning &amp; Deep Learning</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">AI in SDLC</span>
+                            <span class="tag">Software Engineer</span>
+                        </div>
+                        <div class="hero-actions">
+                            <a class="btn ghost" href="CV_Afreen_Tyagi_.pdf" target="_blank" rel="noopener">Download Resume</a>
+                        </div>
+                    </div>
+                    <div class="hero-photo">
+                        <img src="Afreen_imag.jpg" alt="Afreen Tyagi photo">
+                        <div class="socials">
+                            <a href="https://github.com/Afreen121Tyagi" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener">
+                                <i class='bx bxl-github'></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/afreen-tyagi-729799209/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+                                <i class='bx bxl-linkedin'></i>
+                            </a>
+                            <a href="https://www.kaggle.com/afreentyagi" aria-label="Kaggle" title="Kaggle" target="_blank" rel="noopener" class="kaggle-btn">
+                                <span class="kaggle-text" style="font-weight: bold; font-size: 22px;">K</span>
+                            </a>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div class="hero-photo">
-                                        <img src="Afreen_imag.jpg" alt="Afreen Tyagi photo">
-                                        <div class="socials">
-                                            <a href="https://github.com/Afreen121Tyagi" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><i class='bx bxl-github'></i></a>
-                                            <a href="https://www.linkedin.com/in/afreen-tyagi-729799209/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class='bx bxl-linkedin'></i></a>
-                                        </div>
-                                </div>
             </div>
         </section>
 
         <section id="about" class="about">
-                <div class="container">
-                <h2>From ECE to AI Engineering</h2>
-                <p>During my M.Tech in Electronics &amp; Communication at Jamia Millia Islamia, I discovered AI/ML and never looked back. What began with traditional ML models evolved into building production systems at L&amp;T Technology Services—from multi-modal embedded code generators to autonomous test agents for medical devices.</p>
-                
-                <h3 style="margin-top:24px;font-size:18px">What I Create</h3>
-                <p><strong>🎯 Multi-Agent AI Systems</strong></p>
-                <ul style="color:#5b6b7a;line-height:1.8">
-                  <li>Autonomous hiring agents (14 days → 2 hours)</li>
-                  <li>Jira-triggered test execution agents (J&amp;J Digital Surgical Platform)</li>
-                  <li>Parallel essay evaluation systems (LangGraph)</li>
+            <div class="container">
+                <h2>About</h2>
+                <p>Software Engineer &amp; AI Researcher with an M.Tech in Electronics &amp; Communication from Jamia Millia Islamia. I build production-ready AI systems that connect research and engineering practices.</p>
+                <p>At L&amp;T Technology Services (2+ years), I design end-to-end solutions using LLMs, automation frameworks, and multi-agent architectures for healthcare, embedded systems, and industrial automation.</p>
+
+                <h3 class="sub-section">My Journey</h3>
+                <p>I transitioned from traditional ECE research to applied AI during my master's, progressing from classical ML to deep learning, LLMs, and agentic systems. Key contributions include:</p>
+                <ul>
+                    <li>LLM-powered code-generation platforms for embedded systems</li>
+                    <li>AI-driven test automation frameworks for regulated medical devices</li>
+                    <li>Multi-agent pipelines to automate DevOps and QA workflows</li>
                 </ul>
-                
-                <p style="margin-top:14px"><strong>⚙️ Production AI Engineering</strong></p>
-                <ul style="color:#5b6b7a;line-height:1.8">
-                  <li>EmbedFusiAN: PDF schematics → embedded C code (90.3% accuracy)</li>
-                  <li>BERT fine-tuned for embedded systems Q&amp;A</li>
-                  <li>DeepSeek-V2 integration with dynamic prompt engineering</li>
+
+                <h3 class="sub-section">What I Work On</h3>
+                <ul>
+                    <li>Multi-Agent AI Systems for automation and testing pipelines</li>
+                    <li>LLMs &amp; RAG systems for domain-specific code generation and QA</li>
+                    <li>Deep Learning &amp; NLP (fine-tuning and task-specific models)</li>
+                    <li>AI for Embedded Systems (schematics → firmware integration)</li>
+                    <li>Python-first development for scalable, production solutions</li>
                 </ul>
-                
-                <p style="margin-top:14px"><strong>🏥 Regulated Industry Experience</strong></p>
-                <ul style="color:#5b6b7a;line-height:1.8">
-                  <li>GE Healthcare: COM API test frameworks</li>
-                  <li>Johnson &amp; Johnson: Medical device automation</li>
-                  <li>Healthcare compliance + CI/CD mastery</li>
+
+                <h3 class="sub-section">Research &amp; Innovation</h3>
+                <p>I contribute to applied research spanning AI for healthcare, embedded intelligence, and materials science. Highlights:</p>
+                <ul>
+                    <li>Springer book chapter: AI for Telehealth &amp; Remote Monitoring</li>
+                    <li>EmbedFusiAN - industrial PoC reducing HW–SW integration time</li>
+                    <li>Research on multi-agent architectures for automation testing</li>
                 </ul>
-                
-                <h3 style="margin-top:24px;font-size:18px">Key Achievements</h3>
-                <ul style="color:#5b6b7a;line-height:1.8">
-                  <li>🏆 LTTS Hackathon Winner – BenchOps (35% better matches)</li>
-                  <li>📚 Springer Book Chapter – AI Telehealth for Rural Access</li>
-                  <li>🔬 28% efficient perovskite solar cells (Nature Energy target)</li>
-                </ul>
-                
-                <a class="btn" href="CV_Afreen_Tyagi_.pdf" target="_blank" rel="noopener" style="margin-top:18px">View Full CV</a>
+
+                <p class="interests">Interests: Agentic AI, Multi-Modal Learning, LLM Optimization, and system architectures.</p>
             </div>
         </section>
 
@@ -94,22 +111,22 @@
                 <h2>Selected Projects</h2>
                 <div class="cards">
                     <article class="card">
-                        <img src="assets/project1.svg" alt="EmbedFusiAN">
+                        <img src="assets/project1.webp" alt="EmbedFusiAN">
                         <h3>EmbedFusiAN</h3>
                         <p><strong>Multi-Modal Embedded Code Generator</strong><br>AI model that converts PDF schematics and datasheets into embedded C code with 90.3% accuracy. Achieved 40% faster integration cycles for hardware engineers at LTTS.</p>
-                        <p style="font-size:13px;color:#5b6b7a"><strong>Stack:</strong> Python, LangChain, BERT, PyTorch</p>
+                        <p class="tech-stack"><strong>Stack:</strong> Python, LangChain, BERT, PyTorch</p>
                     </article>
                     <article class="card">
-                        <img src="assets/project2.svg" alt="Test Agents">
+                        <img src="assets/project2.webp" alt="Test Agents">
                         <h3>Autonomous Test Execution Agent</h3>
                         <p><strong>Jira-Triggered Medical Device Testing</strong><br>Multi-agent system for J&amp;J Digital Surgical Platform that autonomously executes test suites, logs results, and escalates failures. Reduced QA overhead by 60% for regulated medical devices.</p>
-                        <p style="font-size:13px;color:#5b6b7a"><strong>Stack:</strong> LangGraph, Python, REST APIs, CI/CD</p>
+                        <p class="tech-stack"><strong>Stack:</strong> LangGraph, Python, REST APIs, CI/CD</p>
                     </article>
                     <article class="card">
-                        <img src="assets/project3.svg" alt="Hiring Agent">
+                        <img src="assets/project3.webp" alt="Hiring Agent">
                         <h3>Autonomous Hiring Agent</h3>
                         <p><strong>End-to-End Candidate Screening</strong><br>Multi-agent system reducing recruitment cycle from 14 days to 2 hours. Evaluates résumés, conducts screening calls, and ranks candidates using fine-tuned NLP models.</p>
-                        <p style="font-size:13px;color:#5b6b7a"><strong>Stack:</strong> LangChain, Groq API, Parallel Processing</p>
+                        <p class="tech-stack"><strong>Stack:</strong> LangChain, Groq API, Parallel Processing</p>
                     </article>
                 </div>
             </div>
@@ -123,10 +140,67 @@
             </div>
         </section>
 
+        <section id="certificates" class="certificates">
+            <div class="container">
+                <h2>Certificates</h2>
+                <p>Selected certificates and recognitions.</p>
+                <div class="grid">
+                    <article class="cert-card">
+                        <a href="Certificate/BHEL.pdf" target="_blank" rel="noopener">
+                            <img src="Certificate/BHEL_thumb.svg" alt="BHEL certificate preview" />
+                            <div class="cert-title">BHEL — Certificate</div>
+                        </a>
+                    </article>
+                    <article class="cert-card">
+                        <a href="Certificate/First_positin_tech_exi.jpeg" target="_blank" rel="noopener">
+                            <img src="Certificate/First_positin_tech_exi.jpeg" alt="First position" />
+                            <div class="cert-title">First Position — Tech Exhibit</div>
+                        </a>
+                    </article>
+                    <article class="cert-card">
+                        <a href="Certificate/GenAI_App_with_Hugg_face.pdf" target="_blank" rel="noopener">
+                            <img src="Certificate/GenAI_App_with_Hugg_face_thumb.svg" alt="GenAI App preview" />
+                            <div class="cert-title">GenAI App with Hugging Face</div>
+                        </a>
+                    </article>
+                    <article class="cert-card">
+                        <a href="Certificate/GenAI_Soulution.pdf" target="_blank" rel="noopener">
+                            <img src="Certificate/GenAI_Soulution_thumb.svg" alt="GenAI Solution preview" />
+                            <div class="cert-title">GenAI Solution</div>
+                        </a>
+                    </article>
+                    <article class="cert-card">
+                        <a href="Certificate/OASIS_DataScience.pdf" target="_blank" rel="noopener">
+                            <img src="Certificate/OASIS_DataScience_thumb.svg" alt="OASIS Data Science preview" />
+                            <div class="cert-title">Data Science OASIS</div>
+                        </a>
+                    </article>
+                    <article class="cert-card">
+                        <a href="Certificate/open_hack.pdf" target="_blank" rel="noopener">
+                            <img src="Certificate/open_hack_thumb.svg" alt="Open Hack preview" />
+                            <div class="cert-title">Open Hack — Participation</div>
+                        </a>
+                    </article>
+                    <article class="cert-card">
+                        <a href="Certificate/Prompt Engineering Cer.pdf" target="_blank" rel="noopener">
+                            <img src="Certificate/Prompt Engineering Cer_thumb.svg" alt="Prompt Engineering preview" />
+                            <div class="cert-title">Prompt Engineering</div>
+                        </a>
+                    </article>
+                    <article class="cert-card">
+                        <a href="Certificate/Robotics_JMI.pdf" target="_blank" rel="noopener">
+                            <img src="Certificate/Robotics_JMI_thumb.svg" alt="Robotics JMI preview" />
+                            <div class="cert-title">Robotics — JMI</div>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <section id="contact" class="contact">
             <div class="container">
                 <h2>Contact</h2>
-                <p>If you'd like to work together, send a message using the form or email me directly at <a href="mailto:afreen.tyagi@example.com">afreen.tyagi@example.com</a>.</p>
+                <p>If you'd like to work together, send a message using the form.</p>
                 <form id="contact-form" class="contact-form">
                     <label>
                         <span>Name</span>
@@ -150,10 +224,9 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container">© <span id="year"></span> Afreen Tyagi — Built with HTML, CSS & JavaScript</div>
+        <div class="container">© <span id="year"></span> Afreen Tyagi</div>
     </footer>
 
-    <script src="main.js" defer></script>
+    <script src="main.js"></script>
 </body>
-
 </html>
